@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <h1>Danh</h1>
+    <script>
+        const order = {
+    customer: { name: 'Mai', city: 'Đà Nẵng' },
+    items: [
+        { name: 'Sổ', price: 30000, quantity: 2 },
+        { name: 'Bút', price: 10000, quantity: 3 }
+    ],
+    discount: 0.1
+};
+const calculateTotal = (items) => {
+    let total = 0;
+    for (const item of items) {
+        const { price, quantity } = item;
+        total += price * quantity;
+    }
+    return total;
+};
+function calculateDiscount(total, discount) {
+    return total * discount;
+}
+function createInvoice(order) {
+    const { customer, items, discount } = order;
+    const total = calculateTotal(items);
+    const discountAmount = calculateDiscount(total, discount);
+    const finalTotal = total - discountAmount;
+    console.log("Tên khách hàng:", customer.name);
+    console.log("Tổng trước giảm:", total);
+    console.log("Tiền giảm:", discountAmount);
+    console.log("Tổng cuối:", finalTotal);
+}
+createInvoice(order);
+    </script>
+</body>
+</html>
